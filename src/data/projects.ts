@@ -82,7 +82,7 @@ export const projects: Project[] = [
       title: "Minesweeper",
       caption: "Godot Remake",
       pattern: "none",
-      image: "/projects/Darcy_Mii_Bomb.gif",
+      image: "/projects/Darcy_Mii_Bomb_v2.gif",
     },
   },
 ];
