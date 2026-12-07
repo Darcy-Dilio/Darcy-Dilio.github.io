@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e5edf1"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8e2e7"/>
+      <stop offset="0.35" stop-color="#fdfefe"/>
+      <stop offset="0.65" stop-color="#dbe4e9"/>
+      <stop offset="1" stop-color="#cbd8de"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#eef2f4"/>
+  <rect x="8" y="11" width="48" height="30" rx="6" fill="url(#bg)" stroke="#a9b8c0"/>
+  <rect x="13" y="16" width="38" height="4" rx="2" fill="#bcecf9" opacity="0.8"/>
+  <path d="M11 47h42v6a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4z" fill="url(#bar)"/>
+  <path d="M8 47c8 0 12-5 24-5s16 5 24 5" fill="#edf3f6" stroke="#51c1e4" stroke-width="2"/>
+  <circle cx="17" cy="51.5" r="4" fill="#f7fafb" stroke="#b7c5cc"/>
+  <text x="17" y="53.7" font-family="Verdana, sans-serif" font-size="4.5" font-weight="700" text-anchor="middle" fill="#94a2a9">Wii</text>
+  <circle cx="50" cy="52" r="2.5" fill="#8f9da4"/>
+  <rect x="48" y="48" width="4" height="3" rx="1" fill="#8f9da4"/>
+</svg>
