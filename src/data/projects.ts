@@ -8,7 +8,8 @@ import type { Project } from "@/types/portfolio";
  *
  * To use a screenshot or animated GIF as the channel thumbnail, drop the file
  * in `public/projects/` and add `image: "/projects/your-file.gif"` to that
- * project's `channel` art. It replaces the drawn art at every size.
+ * project's `channel` art. It replaces the drawn art at every size (the
+ * `chat` and `portrait` layouts place the image themselves instead).
  *
  * For a transparent (or animated) GIF that should sit on top of the channel
  * art instead, add `imageLayer: "overlay"` next to it.
@@ -44,6 +45,7 @@ export const projects: Project[] = [
       title: "TutorMatch",
       caption: "AI Tutor Finder",
       pattern: "dots",
+      image: "/projects/Darcy-mii-tutor.gif",
       lines: [
         "Need a calc tutor for finals week.",
         "Found 3 matches — Priya is free tonight.",

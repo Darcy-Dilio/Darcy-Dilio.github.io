@@ -153,7 +153,12 @@ export function ChannelArt({
 
   // A plain <img> on purpose: next/image would send animated GIFs through the
   // optimiser and flatten them to a still frame.
-  if (art.image && !overlayImage) {
+  if (
+    art.image &&
+    !overlayImage &&
+    art.style !== "portrait" &&
+    art.style !== "chat"
+  ) {
     return (
       <div
         className={cn("channel-art", className)}
@@ -223,6 +228,41 @@ export function ChannelArt({
           <div className="absolute right-[5%] top-[14%] aspect-square w-[25%] rotate-[6deg] overflow-hidden rounded-full border border-white/90 shadow-[0_5px_12px_rgba(120,80,40,.2)]">
             <MiiFace variant={1} />
           </div>
+          <div className="absolute bottom-[8%] left-[6%] flex -rotate-[1.5deg] items-center gap-[1.6cqw] rounded-[1cqw] bg-white/95 px-[2.4cqw] py-[1.3cqw] shadow-[0_3px_9px_rgba(110,75,35,.2)]">
+            <span className="grid h-[5.6cqw] w-[5.6cqw] place-items-center rounded-full bg-[#39afd9] text-white shadow-inner">
+              <User size={11} strokeWidth={2.5} />
+            </span>
+            <span className="leading-none">
+              <span className="block text-[clamp(11px,4.4cqw,20px)] font-extrabold tracking-[-0.01em] text-[#584430]">
+                About Me
+              </span>
+              <span className="mt-[.6cqw] block text-[clamp(5px,2.1cqw,8px)] font-extrabold uppercase tracking-[0.2em] text-[#a68d72]">
+                Mii Channel
+              </span>
+            </span>
+          </div>
+        </>
+      ) : null}
+
+      {!compact && art.style === "portrait" ? (
+        <>
+          <div className="art-pattern pattern-diamonds opacity-[0.18]" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%)",
+            }}
+          />
+          {art.image ? (
+            <img
+              src={art.image}
+              alt=""
+              draggable={false}
+              decoding="async"
+              className="absolute bottom-[0%] right-[0%] h-[100%] w-auto select-none object-contain drop-shadow-[0_6px_12px_rgba(120,80,40,.16)]"
+            />
+          ) : null}
           <div className="absolute bottom-[8%] left-[6%] flex -rotate-[1.5deg] items-center gap-[1.6cqw] rounded-[1cqw] bg-white/95 px-[2.4cqw] py-[1.3cqw] shadow-[0_3px_9px_rgba(110,75,35,.2)]">
             <span className="grid h-[5.6cqw] w-[5.6cqw] place-items-center rounded-full bg-[#39afd9] text-white shadow-inner">
               <User size={11} strokeWidth={2.5} />
@@ -342,11 +382,11 @@ export function ChannelArt({
           <Pattern art={art} />
           <IconWatermark
             icon={Icon}
-            className="bottom-[3%] right-[3%] h-[42%] w-[42%] opacity-[0.09]"
+            className="bottom-[4%] right-[32%] h-[38%] w-[38%] opacity-[0.08]"
             color={art.accent}
             strokeWidth={1.1}
           />
-          <div className="absolute left-[7%] top-[10%] max-w-[42%]">
+          <div className="absolute left-[6%] top-[9%] max-w-[42%]">
             <p
               className="font-extrabold leading-[0.95] tracking-[-0.02em]"
               style={{
@@ -374,7 +414,7 @@ export function ChannelArt({
               </span>
             </div>
           </div>
-          <div className="wii-chat-bubbles absolute right-[6%] top-[14%] w-[50%] space-y-[2.2cqw]">
+          <div className="wii-chat-bubbles absolute bottom-[9%] left-[6%] w-[38%] space-y-[2.2cqw]">
             <p
               className="ml-auto w-fit max-w-full rounded-[1.7cqw] rounded-br-[.45cqw] px-[2.1cqw] py-[1.4cqw] text-[clamp(5px,2.4cqw,9px)] font-semibold leading-snug text-white shadow-[0_3px_8px_rgba(60,80,180,.2)]"
               style={{ background: art.accent }}
@@ -385,15 +425,26 @@ export function ChannelArt({
               {art.lines?.[1] ?? "3 matches — Priya is free."}
             </p>
           </div>
-          <div className="absolute bottom-[8%] left-[7%] flex items-center gap-[1.4cqw] rounded-full bg-white/85 px-[2cqw] py-[1.1cqw] shadow-[0_2px_7px_rgba(65,90,150,.12)]">
-            <span
-              className="h-[1.1cqw] w-[1.1cqw] rounded-full"
-              style={{ background: "#43b57c" }}
+          {art.image ? null : (
+            <div className="absolute bottom-[8%] right-[4%] flex items-center gap-[1.4cqw] rounded-full bg-white/85 px-[2cqw] py-[1.1cqw] shadow-[0_2px_7px_rgba(65,90,150,.12)]">
+              <span
+                className="h-[1.1cqw] w-[1.1cqw] rounded-full"
+                style={{ background: "#43b57c" }}
+              />
+              <span className="text-[clamp(4.5px,1.9cqw,7.5px)] font-extrabold uppercase tracking-[0.15em] text-[#7d89a1]">
+                3 tutors matched
+              </span>
+            </div>
+          )}
+          {art.image ? (
+            <img
+              src={art.image}
+              alt=""
+              draggable={false}
+              decoding="async"
+              className="absolute bottom-[-9%] right-[-13%] h-[90%] w-auto select-none object-contain drop-shadow-[0_6px_12px_rgba(45,65,165,.2)]"
             />
-            <span className="text-[clamp(4.5px,1.9cqw,7.5px)] font-extrabold uppercase tracking-[0.15em] text-[#7d89a1]">
-              3 tutors matched
-            </span>
-          </div>
+          ) : null}
         </>
       ) : null}
 

@@ -10,7 +10,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 const GRID_SLOTS = 12;
 
 const aboutArt = {
-  style: "miis" as const,
+  style: "portrait" as const,
   bg: "linear-gradient(160deg,#fdf7eb 0%,#f7e9d2 58%,#f0dcc0 100%)",
   accent: "#c47a3d",
   ink: "dark" as const,
@@ -18,6 +18,8 @@ const aboutArt = {
   title: "About Me",
   caption: "Mii Channel",
   pattern: "dots" as const,
+  /** The waving Mii stands in for the drawn portraits inside the tile art. */
+  image: "/projects/Darcy-mii-wave.gif",
 };
 
 const skillsArt = {
