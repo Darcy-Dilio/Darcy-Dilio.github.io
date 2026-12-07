@@ -5,14 +5,14 @@ import { Mail, Volume2, VolumeX } from "lucide-react";
 
 import { WiiClock } from "@/components/ui/WiiClock";
 import { useSound } from "@/lib/sound";
-import type { Channel } from "@/types/portfolio";
+import type { OpenableChannel } from "@/types/portfolio";
 
 const WAVE_LINE =
   "M0 30 C 152 30 214 79 360 87 C 510 95 598 96 720 96 C 842 96 930 95 1080 87 C 1226 79 1288 28 1440 32";
 const WAVE_FILL = `${WAVE_LINE} L 1440 180 L 0 180 Z`;
 
 interface BottomBarProps {
-  hovered: Channel | null;
+  hovered: OpenableChannel | null;
   soundEnabled: boolean;
   onToggleSound: () => void;
   onOpenMenu: () => void;

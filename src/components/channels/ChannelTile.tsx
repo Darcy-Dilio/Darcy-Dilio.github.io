@@ -2,8 +2,9 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
+import { isOpenableChannel } from "@/data/channels";
 import { useSound } from "@/lib/sound";
-import type { Channel } from "@/types/portfolio";
+import type { Channel, OpenableChannel } from "@/types/portfolio";
 
 import { ChannelArt } from "./ChannelArt";
 
@@ -11,8 +12,8 @@ interface ChannelTileProps {
   channel: Channel;
   tabIndex: number;
   registerRef: (node: HTMLButtonElement | null) => void;
-  onOpen: (channel: Channel) => void;
-  onHover: (channel: Channel | null) => void;
+  onOpen: (channel: OpenableChannel) => void;
+  onHover: (channel: OpenableChannel | null) => void;
 }
 
 export function ChannelTile({
@@ -24,6 +25,10 @@ export function ChannelTile({
 }: ChannelTileProps) {
   const { play } = useSound();
   const reduceMotion = useReducedMotion();
+
+  if (!isOpenableChannel(channel)) {
+    return <div className="wii-tile-empty" aria-hidden />;
+  }
 
   return (
     <motion.button

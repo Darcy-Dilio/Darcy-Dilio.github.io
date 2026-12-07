@@ -58,12 +58,12 @@ export function ProjectChannel({
   onOpenChannel,
 }: ProjectChannelProps) {
   const { play } = useSound();
+  const total = projectChannels.length;
   const index = projectChannels.findIndex((item) => item.id === channel.id);
-  const previous =
-    projectChannels[
-      (index - 1 + projectChannels.length) % projectChannels.length
-    ];
-  const next = projectChannels[(index + 1) % projectChannels.length];
+  const previous = total > 1 ? projectChannels[(index - 1 + total) % total] : null;
+  const next = total > 1 ? projectChannels[(index + 1) % total] : null;
+  // With a single other project, previous and next are the same channel.
+  const neighbors = previous && next && previous.id === next.id ? [previous] : [previous, next];
 
   return (
     <article className="mx-auto w-full max-w-[1120px] px-4 py-6 md:px-8 md:py-9 lg:py-11">
@@ -204,7 +204,9 @@ export function ProjectChannel({
         aria-label="More project channels"
         className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:mt-8"
       >
-        {[previous, next].map((item, itemIndex) => (
+        {neighbors.map((item, itemIndex) => {
+          if (!item) return null;
+          return (
           <button
             key={item.id}
             type="button"
@@ -239,7 +241,8 @@ export function ProjectChannel({
               />
             )}
           </button>
-        ))}
+          );
+        })}
       </nav>
     </article>
   );

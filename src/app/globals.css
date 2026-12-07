@@ -154,6 +154,25 @@
     0 3px 8px -4px rgba(30, 91, 118, 0.4);
 }
 
+/* A channel with no content yet: same footprint as a tile, no interaction. */
+.wii-tile-empty {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(9px, 0.9vw, 14px);
+  border: 1px solid rgba(140, 153, 161, 0.4);
+  background: linear-gradient(
+    180deg,
+    rgba(232, 237, 239, 0.92) 0%,
+    rgba(219, 226, 229, 0.92) 55%,
+    rgba(209, 218, 222, 0.92) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -10px 16px -14px rgba(46, 62, 72, 0.28);
+  transform: translateZ(0);
+}
+
 .tile-shine {
   position: absolute;
   inset: 0;

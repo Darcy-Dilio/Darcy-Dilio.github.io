@@ -1,10 +1,13 @@
 import { Mail, User, Wrench } from "lucide-react";
 
-import type { Channel } from "@/types/portfolio";
+import type { Channel, OpenableChannel } from "@/types/portfolio";
 
 import { projects } from "./projects";
 
 const pad = (value: number) => String(value).padStart(2, "0");
+
+/** The Wii Menu grid is 4 x 3; whatever is left over stays empty. */
+const GRID_SLOTS = 12;
 
 const aboutArt = {
   style: "miis" as const,
@@ -40,7 +43,7 @@ const contactArt = {
   pattern: "pinstripe" as const,
 };
 
-export const channels: Channel[] = [
+const filledChannels: Channel[] = [
   {
     id: "about",
     kind: "about",
@@ -76,7 +79,33 @@ export const channels: Channel[] = [
   },
 ];
 
+const emptyChannels: Channel[] = Array.from(
+  { length: Math.max(0, GRID_SLOTS - filledChannels.length) },
+  (_, index) => ({
+    id: `empty-${index + 1}`,
+    kind: "empty" as const,
+    title: "Empty channel",
+    subtitle: "",
+    number: pad(filledChannels.length + index + 1),
+    art: null,
+  }),
+);
+
+export const channels: Channel[] = [...filledChannels, ...emptyChannels];
+
+export function isOpenableChannel(
+  channel: Channel,
+): channel is OpenableChannel {
+  return channel.art !== null;
+}
+
 export const projectChannels = channels.filter(
-  (channel): channel is Channel & { project: NonNullable<Channel["project"]> } =>
-    channel.kind === "project",
+  (
+    channel,
+  ): channel is OpenableChannel & {
+    project: NonNullable<Channel["project"]>;
+  } =>
+    channel.kind === "project" &&
+    isOpenableChannel(channel) &&
+    Boolean(channel.project),
 );

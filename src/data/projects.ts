@@ -1,23 +1,17 @@
-import {
-  Activity,
-  ArrowLeftRight,
-  AudioLines,
-  Bomb,
-  Boxes,
-  Carrot,
-  GraduationCap,
-  Orbit as OrbitIcon,
-  Palette,
-  Salad,
-  Soup,
-} from "lucide-react";
+import { Bomb, GraduationCap } from "lucide-react";
 
 import type { Project } from "@/types/portfolio";
 
 /**
- * Project content lives here. TutorMatch and Minesweeper point at real
- * Darcy-Dilio repositories; the other seven are concept projects without a
- * public source. Replace the copy, links and years with your own.
+ * Project content lives here. Each entry becomes its own Wii channel; the
+ * remaining slots in the menu stay empty, grey and unclickable.
+ *
+ * To use a screenshot or animated GIF as the channel thumbnail, drop the file
+ * in `public/projects/` and add `image: "/projects/your-file.gif"` to that
+ * project's `channel` art. It replaces the drawn art at every size.
+ *
+ * For a transparent (or animated) GIF that should sit on top of the channel
+ * art instead, add `imageLayer: "overlay"` next to it.
  */
 export const projects: Project[] = [
   {
@@ -57,107 +51,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "prism",
-    title: "Prism",
-    category: "Design system",
-    tagline:
-      "A themeable React component library that keeps design decisions in one place.",
-    description: [
-      "Prism is the component layer I wanted on every product team: small, accessible primitives with one source of truth for spacing, type and colour. Themes are made of tokens, not overrides, so a brand refresh is a config change instead of a hunt through the codebase.",
-      "Every example in the docs is compiled from the real source. If a prop changes, the docs change with it — which is the only way I have found to keep a design system honest.",
-    ],
-    year: "2025",
-    role: "Design & build",
-    tech: ["TypeScript", "React", "Tailwind CSS", "Radix UI", "Storybook"],
-    features: [
-      "Twenty-nine accessible primitives built on a single token layer.",
-      "Docs and examples generated straight from source, so they never drift.",
-      "Zero runtime styling dependencies; themes compile to CSS variables.",
-    ],
-    accent: "#159dd3",
-    preview: "showcase",
-    channel: {
-      style: "wordmark",
-      bg: "linear-gradient(180deg,#ffffff 0%,#f4fbfd 58%,#e3f3fa 100%)",
-      accent: "#159dd3",
-      ink: "dark",
-      icon: Boxes,
-      title: "Prism",
-      caption: "Design System",
-      wordmark: "prism",
-      pattern: "dots",
-    },
-  },
-  {
-    id: "orbit",
-    title: "Orbit",
-    category: "Realtime collaboration",
-    tagline:
-      "A multiplayer canvas for the messy first hour of an idea.",
-    description: [
-      "Orbit is a shared space for early thinking: sticky notes, half-finished flows and screenshots, with live cursors so a room full of people can think out loud together. It is deliberately not another polished whiteboard.",
-      "The interesting problem was keeping state honest. Mutations go through an operation log, the client can queue work offline, and conflicts resolve without stealing anyone's cursor.",
-    ],
-    year: "2025",
-    role: "Solo developer",
-    tech: [
-      "Next.js",
-      "TypeScript",
-      "tRPC",
-      "WebSockets",
-      "PostgreSQL",
-      "Prisma",
-    ],
-    features: [
-      "Live cursors and object-level presence over a shared WebSocket channel.",
-      "Offline-tolerant mutations with an operation log and conflict resolution.",
-      "A command palette that can build, group and align anything on the board.",
-    ],
-    accent: "#1d6fa8",
-    preview: "canvas",
-    channel: {
-      style: "broadcast",
-      bg: "linear-gradient(155deg,#07152a 0%,#0d2848 45%,#12436e 100%)",
-      accent: "#85d8ff",
-      ink: "light",
-      icon: OrbitIcon,
-      title: "Orbit",
-      caption: "Realtime Canvas",
-      pattern: "stars",
-    },
-  },
-  {
-    id: "tempo",
-    title: "Tempo",
-    category: "Audio · Product",
-    tagline:
-      "A practice journal for musicians who are tired of streak apps that nag.",
-    description: [
-      "Tempo turns a practice session into a small, satisfying record: start the timer, play, and get a waveform note you can come back to. It listens through the microphone only while a session is running, and keeps everything on the device.",
-      "The interface is built around one screen and one button. No feed, no leaderboard, no streak guilt — just a log that makes it easier to pick up the instrument tomorrow.",
-    ],
-    year: "2024",
-    role: "Design & build",
-    tech: ["Next.js", "TypeScript", "Web Audio API", "Supabase", "Framer Motion"],
-    features: [
-      "A one-tap session timer that can listen to your instrument through the mic.",
-      "Streaks, weekly goals, and a practice log that is genuinely easy to keep.",
-      "Waveform notes: hum an idea and find it again later.",
-    ],
-    accent: "#d96f20",
-    preview: "mobile",
-    channel: {
-      style: "glow",
-      bg: "linear-gradient(155deg,#fffaf0 0%,#ffedd1 58%,#ffdfb4 100%)",
-      accent: "#d96f20",
-      ink: "dark",
-      icon: AudioLines,
-      title: "Tempo",
-      caption: "Practice Journal",
-      pattern: "rays",
-    },
-  },
-  {
     id: "minesweeper",
     title: "Minesweeper",
     category: "Game · Godot",
@@ -187,132 +80,6 @@ export const projects: Project[] = [
       title: "Minesweeper",
       caption: "Godot Remake",
       pattern: "none",
-    },
-  },
-  {
-    id: "signal",
-    title: "Signal",
-    category: "Developer tool",
-    tagline:
-      "Uptime monitoring for small teams who want signal, not a wall of dashboards.",
-    description: [
-      "Signal watches the few things that actually matter: HTTP endpoints, a TCP port, a heartbeat from a background job. Checks run from several regions, incidents are assembled automatically, and the status page is served from a static snapshot so it stays up when the app does not.",
-      "It is designed to be boring in the best way. One binary, one database, a small alert surface, and no pager noise for a blip that resolved itself.",
-    ],
-    year: "2025",
-    role: "Solo developer",
-    tech: ["Go", "Fiber", "PostgreSQL", "Redis", "React", "Docker"],
-    features: [
-      "HTTP, TCP and heartbeat checks from multiple regions.",
-      "Incident timelines assembled automatically from state changes.",
-      "A status page that stays up even when your app does not.",
-    ],
-    accent: "#0b7a3a",
-    preview: "monitor",
-    channel: {
-      style: "broadcast",
-      bg: "linear-gradient(155deg,#06361d 0%,#0a6330 55%,#0d8b3f 100%)",
-      accent: "#b6ffc9",
-      ink: "light",
-      icon: Activity,
-      title: "Signal",
-      caption: "Uptime Monitor",
-      pattern: "grid",
-    },
-  },
-  {
-    id: "palette",
-    title: "Palette",
-    category: "Accessibility tool",
-    tagline:
-      "An accessibility-first colour toolkit for people who ship design systems.",
-    description: [
-      "Palette checks contrast against WCAG 2.2, suggests fixes that preserve hue, and exports a palette as CSS variables, Tailwind tokens or a Figma file. It started as a single contrast checker and grew into the tool I open on every new project.",
-      "The hard part is not the math — it is making the result understandable. Every suggestion shows the ratio it will hit and what it changes, so the decision stays with the designer.",
-    ],
-    year: "2024",
-    role: "Solo developer",
-    tech: ["TypeScript", "Canvas API", "WCAG 2.2", "Vite"],
-    features: [
-      "WCAG 2.2 contrast checks with fix suggestions that keep the hue.",
-      "Palette generation from an image, a brand colour, or thin air.",
-      "One-click export to CSS, Tailwind and Figma tokens.",
-    ],
-    accent: "#1f7c8b",
-    preview: "swatches",
-    channel: {
-      style: "diamonds",
-      bg: "#f7efe2",
-      accent: "#1f7c8b",
-      ink: "dark",
-      icon: Palette,
-      title: "Palette",
-      caption: "Colour Tools",
-      pattern: "none",
-      swatches: ["#1f6f8b", "#e3a72f", "#d95f4b", "#f4ead4"],
-    },
-  },
-  {
-    id: "relay",
-    title: "Relay",
-    category: "Self-hosted tool",
-    tagline:
-      "A tiny, self-hosted file transfer tool with encryption and a one-line install.",
-    description: [
-      "Relay moves a file from one machine to another without asking anyone to sign up for a service. The sender gets a short, expiring link; the receiver downloads an encrypted file; the server forgets both as soon as the transfer is done.",
-      "It ships as a CLI and a small web app, with resumable uploads for flaky hotel Wi-Fi and a Docker image you can run on the cheapest box you already own.",
-    ],
-    year: "2023",
-    role: "Solo developer",
-    tech: ["Node.js", "TypeScript", "WebRTC", "S3", "Docker"],
-    features: [
-      "End-to-end encrypted transfers with expiring share links.",
-      "Resumable uploads for connections that do not stay still.",
-      "A single binary that runs anywhere with a Docker one-liner.",
-    ],
-    accent: "#364951",
-    preview: "terminal",
-    channel: {
-      style: "metal",
-      bg: "linear-gradient(180deg,#fafbfc 0%,#e6ebee 50%,#cfd9dd 100%)",
-      accent: "#364951",
-      ink: "dark",
-      icon: ArrowLeftRight,
-      title: "Relay",
-      caption: "File Transfer",
-      pattern: "pinstripe",
-    },
-  },
-  {
-    id: "forage",
-    title: "Forage",
-    category: "Product · Food",
-    tagline:
-      "A recipe finder that starts with what is already in your kitchen.",
-    description: [
-      "Forage flips recipe search around: tell it what is in the fridge, and it finds the meals that need the least shopping. Pantry items are matched against a recipe index, and the gaps are explained in plain language rather than a red list of failures.",
-      "It also rolls leftovers forward — Monday's roast becomes Tuesday's sandwich — so the weekly plan is something you might actually follow.",
-    ],
-    year: "2023",
-    role: "Solo developer",
-    tech: ["Next.js", "tRPC", "PostgreSQL", "Meilisearch"],
-    features: [
-      "Match recipes against what you actually have on hand.",
-      "Substitutions and pantry gaps explained in plain language.",
-      "A weekly plan that rolls leftovers forward.",
-    ],
-    accent: "#8b5e34",
-    preview: "gallery",
-    channel: {
-      style: "cork",
-      bg: "linear-gradient(160deg,#d5aa76 0%,#c7955f 55%,#b98850 100%)",
-      accent: "#6d4b29",
-      ink: "dark",
-      icon: Carrot,
-      title: "Forage",
-      caption: "Recipe Finder",
-      pattern: "none",
-      media: [Salad, Soup],
     },
   },
 ];

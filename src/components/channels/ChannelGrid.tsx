@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  useCallback,
   useEffect,
   useRef,
   useState,
@@ -9,18 +8,22 @@ import {
   type KeyboardEvent,
 } from "react";
 
-import type { Channel } from "@/types/portfolio";
+import { isOpenableChannel } from "@/data/channels";
+import type { Channel, OpenableChannel } from "@/types/portfolio";
 
 import { ChannelTile } from "./ChannelTile";
 
 interface ChannelGridProps {
   channels: Channel[];
-  onOpen: (channel: Channel) => void;
-  onHover: (channel: Channel | null) => void;
+  onOpen: (channel: OpenableChannel) => void;
+  onHover: (channel: OpenableChannel | null) => void;
 }
 
 export function ChannelGrid({ channels, onOpen, onHover }: ChannelGridProps) {
-  const [focusedIndex, setFocusedIndex] = useState(0);
+  const [focusedIndex, setFocusedIndex] = useState(() => {
+    const first = channels.findIndex(isOpenableChannel);
+    return first === -1 ? 0 : first;
+  });
   const [columns, setColumns] = useState(4);
   const tileRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const gridRef = useRef<HTMLDivElement | null>(null);
@@ -48,15 +51,26 @@ export function ChannelGrid({ channels, onOpen, onHover }: ChannelGridProps) {
     return () => observer.disconnect();
   }, []);
 
-  const focusTile = useCallback(
-    (index: number) => {
-      const total = channels.length;
-      const next = ((index % total) + total) % total;
-      setFocusedIndex(next);
-      tileRefs.current[next]?.focus();
-    },
-    [channels.length],
-  );
+  /** Only channels with content can be focused or opened. */
+  const openableIndices = channels.reduce<number[]>((indices, channel, index) => {
+    if (isOpenableChannel(channel)) indices.push(index);
+    return indices;
+  }, []);
+
+  const focusAt = (channelIndex: number) => {
+    setFocusedIndex(channelIndex);
+    tileRefs.current[channelIndex]?.focus();
+  };
+
+  const moveBy = (delta: number) => {
+    const total = openableIndices.length;
+    if (total === 0) return;
+
+    const position = openableIndices.indexOf(focusedIndex);
+    const from = position === -1 ? 0 : position;
+    const next = (((from + delta) % total) + total) % total;
+    focusAt(openableIndices[next]);
+  };
 
   const handleFocus = (event: FocusEvent<HTMLElement>) => {
     const target = event.target;
@@ -67,35 +81,39 @@ export function ChannelGrid({ channels, onOpen, onHover }: ChannelGridProps) {
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const active = document.activeElement;
     const currentIndex = tileRefs.current.findIndex((node) => node === active);
-    const from = currentIndex === -1 ? focusedIndex : currentIndex;
+    if (currentIndex >= 0) setFocusedIndex(currentIndex);
 
-    let nextIndex: number | null = null;
+    let delta: number;
 
     switch (event.key) {
       case "ArrowRight":
-        nextIndex = from + 1;
+        delta = 1;
         break;
       case "ArrowLeft":
-        nextIndex = from - 1;
+        delta = -1;
         break;
       case "ArrowDown":
-        nextIndex = from + columns;
+        delta = columns;
         break;
       case "ArrowUp":
-        nextIndex = from - columns;
+        delta = -columns;
         break;
       case "Home":
-        nextIndex = 0;
-        break;
+        event.preventDefault();
+        if (openableIndices.length > 0) focusAt(openableIndices[0]);
+        return;
       case "End":
-        nextIndex = channels.length - 1;
-        break;
+        event.preventDefault();
+        if (openableIndices.length > 0) {
+          focusAt(openableIndices[openableIndices.length - 1]);
+        }
+        return;
       default:
         return;
     }
 
     event.preventDefault();
-    focusTile(nextIndex);
+    moveBy(delta);
   };
 
   return (

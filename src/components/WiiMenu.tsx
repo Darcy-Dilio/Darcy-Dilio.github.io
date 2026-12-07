@@ -12,9 +12,9 @@ import { ChannelWindow } from "@/components/overlay/ChannelWindow";
 import { ContactChannel } from "@/components/overlay/ContactChannel";
 import { ProjectChannel } from "@/components/overlay/ProjectChannel";
 import { SkillsChannel } from "@/components/overlay/SkillsChannel";
-import { channels } from "@/data/channels";
+import { channels, isOpenableChannel } from "@/data/channels";
 import { SoundProvider, useSound } from "@/lib/sound";
-import type { Channel } from "@/types/portfolio";
+import type { OpenableChannel } from "@/types/portfolio";
 
 export function WiiMenu() {
   return (
@@ -28,10 +28,14 @@ function WiiMenuShell() {
   const { enabled: soundEnabled, toggle: toggleSound, play } = useSound();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [systemOpen, setSystemOpen] = useState(false);
-  const [hovered, setHovered] = useState<Channel | null>(null);
+  const [hovered, setHovered] = useState<OpenableChannel | null>(null);
 
   const activeChannel = useMemo(
-    () => channels.find((channel) => channel.id === activeId) ?? null,
+    () =>
+      channels.find(
+        (channel): channel is OpenableChannel =>
+          channel.id === activeId && isOpenableChannel(channel),
+      ) ?? null,
     [activeId],
   );
 

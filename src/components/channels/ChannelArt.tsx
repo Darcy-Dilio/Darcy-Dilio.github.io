@@ -148,6 +148,36 @@ export function ChannelArt({
     art.ink === "light" ? "rgba(255,255,255,.68)" : "rgba(80,104,116,.72)";
   const isLightText = art.ink === "light";
 
+  // When the image sits over the drawn art, keep rendering the art behind it.
+  const overlayImage = art.image && art.imageLayer === "overlay" ? art.image : null;
+
+  // A plain <img> on purpose: next/image would send animated GIFs through the
+  // optimiser and flatten them to a still frame.
+  if (art.image && !overlayImage) {
+    return (
+      <div
+        className={cn("channel-art", className)}
+        style={{ background: art.bg }}
+        aria-hidden
+      >
+        <img
+          src={art.image}
+          alt=""
+          draggable={false}
+          decoding="async"
+          className="absolute inset-0 h-full w-full select-none object-cover"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 z-[3]"
+          style={{
+            boxShadow:
+              "inset 0 0 0 1px rgba(255,255,255,.12), inset 0 -26px 36px -28px rgba(12,30,42,.38)",
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn("channel-art", className)}
@@ -576,6 +606,16 @@ export function ChannelArt({
             </p>
           </div>
         </>
+      ) : null}
+
+      {overlayImage ? (
+        <img
+          src={overlayImage}
+          alt=""
+          draggable={false}
+          decoding="async"
+          className="pointer-events-none absolute inset-0 z-[2] h-full w-full select-none object-contain"
+        />
       ) : null}
 
       <div

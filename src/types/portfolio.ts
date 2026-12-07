@@ -27,6 +27,17 @@ export interface ChannelArtConfig {
   swatches?: string[];
   /** Two short lines for the chat-style channel art. */
   lines?: string[];
+  /**
+   * Optional thumbnail (PNG, WebP or animated GIF) served from `public/`,
+   * e.g. `/projects/tutormatch.gif`.
+   */
+  image?: string;
+  /**
+   * `"replace"` (default) swaps the drawn art for the image.
+   * `"overlay"` keeps the drawn art and layers the image on top, so a
+   * transparent or animated GIF can sit over the channel background.
+   */
+  imageLayer?: "replace" | "overlay";
   /** Supporting icons for collage-style channel art. */
   media?: LucideIcon[];
 }
@@ -59,7 +70,7 @@ export interface Project {
   channel: ChannelArtConfig;
 }
 
-export type ChannelKind = "about" | "project" | "skills" | "contact";
+export type ChannelKind = "about" | "project" | "skills" | "contact" | "empty";
 
 export interface Channel {
   id: string;
@@ -67,9 +78,13 @@ export interface Channel {
   title: string;
   subtitle: string;
   number: string;
-  art: ChannelArtConfig;
+  /** Empty channels have no art and cannot be opened. */
+  art: ChannelArtConfig | null;
   project?: Project;
 }
+
+/** A channel with content: it renders art and can be launched. */
+export type OpenableChannel = Channel & { art: ChannelArtConfig };
 
 export interface Skill {
   name: string;

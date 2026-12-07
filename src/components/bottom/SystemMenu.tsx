@@ -5,9 +5,10 @@ import { Keyboard, Volume2, VolumeX, X } from "lucide-react";
 
 import { ChannelArt } from "@/components/channels/ChannelArt";
 import { WiiButton } from "@/components/ui/WiiButton";
+import { isOpenableChannel } from "@/data/channels";
 import { useModalA11y } from "@/lib/useModalA11y";
 import { useSound } from "@/lib/sound";
-import type { Channel } from "@/types/portfolio";
+import type { Channel, OpenableChannel } from "@/types/portfolio";
 
 interface SystemMenuProps {
   channels: Channel[];
@@ -26,9 +27,12 @@ export function SystemMenu({
 }: SystemMenuProps) {
   const ref = useModalA11y(onClose);
   const { play } = useSound();
-  const systemChannels = channels.filter((channel) =>
-    ["about", "skills", "contact"].includes(channel.kind),
+  const systemChannels = channels.filter(
+    (channel): channel is OpenableChannel =>
+      isOpenableChannel(channel) &&
+      ["about", "skills", "contact"].includes(channel.kind),
   );
+  const channelCount = channels.filter(isOpenableChannel).length;
 
   return (
     <motion.div
@@ -182,7 +186,7 @@ export function SystemMenu({
 
         <footer className="flex items-center justify-between gap-3 border-t border-[#d3dde2] bg-[#eef2f4] px-4 py-2.5">
           <p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-[#98a4aa]">
-            Wii Menu · {channels.length} channels
+            Wii Menu · {channelCount} channels
           </p>
           <WiiButton size="sm" icon={X} onClick={onClose}>
             Close

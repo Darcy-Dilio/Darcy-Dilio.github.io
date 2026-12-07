@@ -74,9 +74,11 @@ export function ChannelWindow({
 
           <span className="h-7 w-px bg-[#d2dce1]" aria-hidden />
 
-          <span className="relative h-8 w-[57px] shrink-0 overflow-hidden rounded-[5px] border border-[#b7c4ca] shadow-[0_1px_1px_rgba(40,60,70,.12)]">
-            <ChannelArt art={channel.art} compact />
-          </span>
+          {channel.art ? (
+            <span className="relative h-8 w-[57px] shrink-0 overflow-hidden rounded-[5px] border border-[#b7c4ca] shadow-[0_1px_1px_rgba(40,60,70,.12)]">
+              <ChannelArt art={channel.art} compact />
+            </span>
+          ) : null}
 
           <div className="min-w-0">
             <h1
