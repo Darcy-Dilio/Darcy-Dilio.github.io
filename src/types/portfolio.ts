@@ -52,7 +52,8 @@ export type PreviewKind =
   | "terminal"
   | "gallery"
   | "game"
-  | "chat";
+  | "chat"
+  | "dungeon";
 
 export interface Project {
   id: string;

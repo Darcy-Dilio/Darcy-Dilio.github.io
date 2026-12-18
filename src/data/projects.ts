@@ -1,4 +1,4 @@
-import { Bomb, GraduationCap } from "lucide-react";
+import { Bomb, GraduationCap, Swords } from "lucide-react";
 
 import type { Project } from "@/types/portfolio";
 
@@ -83,6 +83,40 @@ export const projects: Project[] = [
       caption: "Godot Remake",
       pattern: "none",
       image: "/projects/Darcy_Mii_Bomb_v2.gif",
+    },
+  },
+  {
+    id: "kotlins-keep",
+    title: "Stack n' Slash: Kotlin's Keep",
+    category: "Game · Android / Kotlin",
+    tagline:
+      "A card-based dungeon crawler for Android, built with Kotlin and Jetpack Compose from the classic Scoundrel rules.",
+    description: [
+      "Kotlin's Keep turns the card game Scoundrel into a mobile roguelite. Each room deals four cards — monsters, weapons, potions and shields — and every choice changes your health, gear and run.",
+      "The app pairs the game loop with Firebase Authentication and Cloud Firestore, so accounts, relics and shop upgrades stay in sync. An interactive tutorial and a settings/about screen help new players get started.",
+    ],
+    year: "2026",
+    role: "Team developer",
+    tech: ["Kotlin", "Jetpack Compose", "Firebase Auth", "Cloud Firestore"],
+    features: [
+      "Turn-based dungeon rooms where monsters, weapons, potions and shields share the same hand.",
+      "Relics with passive effects, an in-game shop and characters like the Ranger with unique abilities.",
+      "Firebase Authentication and Cloud Firestore keep accounts and game data in sync.",
+      "An interactive tutorial plus a settings and about screen for new players.",
+    ],
+    github: "https://github.com/MatthewBuzzetti/Fulleringer-Co",
+    accent: "#c9892b",
+    preview: "dungeon",
+    channel: {
+      style: "broadcast",
+      bg: "linear-gradient(155deg,#2a1f1a 0%,#1a1412 55%,#0e0b0a 100%)",
+      accent: "#d99a2b",
+      ink: "light",
+      icon: Swords,
+      title: "Kotlin's Keep",
+      caption: "Card Dungeon Crawler",
+      pattern: "none",
+      image: "/projects/kotlins-keep-logo.webp",
     },
   },
 ];

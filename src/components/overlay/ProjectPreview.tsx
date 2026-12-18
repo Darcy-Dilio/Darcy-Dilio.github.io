@@ -1,13 +1,18 @@
 import {
   Carrot,
   Flag,
+  FlaskConical,
+  Heart,
   MousePointer2,
   Salad,
   Search,
+  Shield,
+  Skull,
   Smile,
   Soup,
   Sparkles,
   Star,
+  Swords,
 } from "lucide-react";
 
 import type { ReactNode } from "react";
@@ -435,6 +440,112 @@ function GamePreview() {
   );
 }
 
+const DUNGEON_CARDS = [
+  {
+    name: "Goblin",
+    kind: "Monster",
+    value: "6",
+    colour: "#c8513f",
+    bg: "#f8e4de",
+    icon: Skull,
+  },
+  {
+    name: "Short Sword",
+    kind: "Weapon",
+    value: "4",
+    colour: "#8a6b3f",
+    bg: "#f3ead9",
+    icon: Swords,
+  },
+  {
+    name: "Health Potion",
+    kind: "Potion",
+    value: "+5",
+    colour: "#b23a52",
+    bg: "#f8e1e7",
+    icon: FlaskConical,
+  },
+  {
+    name: "Wooden Shield",
+    kind: "Shield",
+    value: "3",
+    colour: "#3f7a8c",
+    bg: "#e1f0f4",
+    icon: Shield,
+  },
+];
+
+function DungeonPreview() {
+  return (
+    <div
+      className="relative flex h-full items-center justify-center overflow-hidden"
+      style={{ background: "linear-gradient(160deg,#2c211b,#120d0b)" }}
+    >
+      <div
+        className="absolute inset-0 opacity-25"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px)",
+          backgroundSize: "34px 18px",
+        }}
+      />
+      <div className="absolute left-3 top-2.5 text-[6px] font-extrabold uppercase tracking-[0.2em] text-[#c9a06a]/80">
+        Stack n&apos; Slash
+      </div>
+
+      <div className="relative flex h-[88%] aspect-[9/17] flex-col rounded-[14px] border-[3px] border-[#0b0908] bg-[#1d1612] px-2 py-1.5 shadow-[0_12px_26px_rgba(0,0,0,.55)]">
+        <div className="mx-auto h-[2px] w-7 rounded-full bg-white/15" />
+        <div className="mt-1.5 flex items-center justify-between text-[5.5px] font-bold text-[#c9b28f]">
+          <span className="font-extrabold tracking-[0.04em] text-[#e6b45a]">
+            Kotlin&apos;s Keep
+          </span>
+          <span className="flex items-center gap-[3px] rounded-full bg-[#3a1f1c] px-1.5 py-[2px] text-[#f08b7a]">
+            <Heart size={6} fill="currentColor" aria-hidden /> 14/20
+          </span>
+        </div>
+
+        <div className="mt-2 flex items-center justify-between text-[5px] font-bold uppercase tracking-[0.14em] text-[#9c8870]">
+          <span>Room 03 · Dungeon</span>
+          <span className="text-[#e6b45a]">$ 420</span>
+        </div>
+
+        <div className="mt-1.5 grid flex-1 grid-cols-2 gap-1.5">
+          {DUNGEON_CARDS.map((card) => {
+            const CardIcon = card.icon;
+            return (
+              <div
+                key={card.name}
+                className="flex flex-col rounded-[6px] border border-[#0f0b09]/60 p-1.5 shadow-[0_3px_6px_rgba(0,0,0,.35)]"
+                style={{ background: card.bg }}
+              >
+                <span className="flex items-center justify-between text-[4.5px] font-extrabold uppercase tracking-[0.1em]">
+                  <span style={{ color: card.colour }}>{card.kind}</span>
+                  <span style={{ color: card.colour }}>{card.value}</span>
+                </span>
+                <span className="mt-1 grid flex-1 place-items-center">
+                  <CardIcon
+                    size={20}
+                    strokeWidth={1.5}
+                    style={{ color: card.colour }}
+                    aria-hidden
+                  />
+                </span>
+                <span className="text-center text-[5.5px] font-extrabold leading-tight text-[#3c2d22]">
+                  {card.name}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-1.5 rounded-full bg-[#c9892b] py-1 text-center text-[5.5px] font-extrabold uppercase tracking-[0.12em] text-[#2a1b08]">
+          End turn
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function MonitorPreview() {
   return (
     <div className="h-full bg-[#f4f9f6] p-2.5">
@@ -812,6 +923,9 @@ export function ProjectPreview({ project }: { project: Project }) {
       break;
     case "game":
       body = <GamePreview />;
+      break;
+    case "dungeon":
+      body = <DungeonPreview />;
       break;
     case "monitor":
       body = <MonitorPreview />;
