@@ -88,6 +88,16 @@ const NUMBER_COLOURS: Record<number, string> = {
   3: "#bf5b3e",
 };
 
+// Left-to-right lineup for the "party" art: back-left, front-left, centre
+// front, centre-right, back-right. Sizes and bottoms give the depth order.
+const PARTY_SLOTS = [
+  { left: "4%", bottom: "1%", width: "37%", z: 1 },
+  { left: "18%", bottom: "-3%", width: "39%", z: 3 },
+  { left: "29%", bottom: "-4%", width: "42%", z: 5 },
+  { left: "46%", bottom: "-2%", width: "38%", z: 4 },
+  { left: "59%", bottom: "3%", width: "35%", z: 2 },
+];
+
 function MinesBoard() {
   return (
     <div className="w-full rotate-[2deg] rounded-[1.6cqw] border border-[#8fb6c0] bg-[#d9ecf1] p-[1.4cqw] shadow-[0_7px_16px_-4px_rgba(24,72,86,.35)]">
@@ -327,6 +337,68 @@ export function ChannelArt({
             className="absolute left-[8%] top-[16%] h-[46%] w-[2px] opacity-30"
             style={{ background: art.accent }}
           />
+        </>
+      ) : null}
+
+      {!compact && art.style === "party" ? (
+        <>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(72% 85% at 50% 78%, rgba(217,154,43,.36), rgba(60,35,20,.12) 58%, transparent 80%)",
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(0,0,0,.55), transparent 36%, transparent 68%, rgba(8,5,4,.55))",
+            }}
+          />
+          <div className="absolute inset-x-0 top-[4%] z-10 flex flex-col items-center text-center leading-none">
+            <p
+              className="font-extrabold tracking-[-0.02em]"
+              style={{
+                color: "#efc56a",
+                fontSize: "clamp(13px, 7.2cqw, 32px)",
+                textShadow: "0 2px 0 rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.5)",
+              }}
+            >
+              {art.title}
+            </p>
+            <p
+              className="mt-[.8cqw] font-extrabold tracking-[0.02em]"
+              style={{
+                color: "#9fd2ef",
+                fontSize: "clamp(9px, 5.1cqw, 23px)",
+                textShadow: "0 2px 0 rgba(0,0,0,.55), 0 3px 8px rgba(0,0,0,.45)",
+              }}
+            >
+              {art.caption}
+            </p>
+          </div>
+          {(art.sprites ?? []).map((src, index) => {
+            const slot = PARTY_SLOTS[index % PARTY_SLOTS.length];
+            return (
+              // A plain <img> keeps the GIF animating.
+              <img
+                key={src}
+                src={src}
+                alt=""
+                draggable={false}
+                decoding="async"
+                className="pointer-events-none absolute select-none object-contain"
+                style={{
+                  left: slot.left,
+                  bottom: slot.bottom,
+                  width: slot.width,
+                  zIndex: slot.z,
+                  filter: "drop-shadow(0 4px 5px rgba(0,0,0,.45))",
+                }}
+              />
+            );
+          })}
         </>
       ) : null}
 
