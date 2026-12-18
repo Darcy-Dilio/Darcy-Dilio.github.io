@@ -58,6 +58,11 @@ export type PreviewKind =
   | "chat"
   | "dungeon";
 
+export interface ProjectScreenshot {
+  src: string;
+  caption: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -72,6 +77,8 @@ export interface Project {
   demo?: string;
   accent: string;
   preview: PreviewKind;
+  /** Optional gallery shown in place of the drawn preview. */
+  screenshots?: ProjectScreenshot[];
   channel: ChannelArtConfig;
 }
 

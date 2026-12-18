@@ -107,6 +107,28 @@ export const projects: Project[] = [
     github: "https://github.com/MatthewBuzzetti/Fulleringer-Co",
     accent: "#c9892b",
     preview: "dungeon",
+    screenshots: [
+      {
+        src: "/projects/kotlins-keep-logo.webp",
+        caption: "Key art",
+      },
+      {
+        src: "/projects/kotlins-keep-adventure.webp",
+        caption: "Adventure · pick relics",
+      },
+      {
+        src: "/projects/kotlins-keep-gameplay.webp",
+        caption: "Gameplay · dungeon room",
+      },
+      {
+        src: "/projects/kotlins-keep-shop.webp",
+        caption: "Shop · relics and upgrades",
+      },
+      {
+        src: "/projects/kotlins-keep-about.webp",
+        caption: "About Us · the team",
+      },
+    ],
     channel: {
       style: "party",
       bg: "linear-gradient(160deg,#30221a 0%,#1b1310 55%,#0b0807 100%)",

@@ -1,5 +1,9 @@
+"use client";
+
 import {
   Carrot,
+  ChevronLeft,
+  ChevronRight,
   Flag,
   FlaskConical,
   Heart,
@@ -15,9 +19,9 @@ import {
   Swords,
 } from "lucide-react";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
-import type { Project } from "@/types/portfolio";
+import type { Project, ProjectScreenshot } from "@/types/portfolio";
 
 const shellChip =
   "inline-flex items-center rounded-full border border-[#dfe7ea] bg-white px-1.5 py-[2px] text-[6.5px] font-bold text-[#71838c]";
@@ -905,10 +909,108 @@ function GalleryPreview() {
   );
 }
 
+function ScreenshotGallery({
+  shots,
+  index,
+  onSelect,
+  title,
+}: {
+  shots: ProjectScreenshot[];
+  index: number;
+  onSelect: (index: number) => void;
+  title: string;
+}) {
+  const current = shots[index];
+  const hasMany = shots.length > 1;
+  const go = (delta: number) =>
+    onSelect((index + delta + shots.length) % shots.length);
+
+  return (
+    <div className="relative h-full overflow-hidden bg-[#120d0b]">
+      <img
+        src={current.src}
+        alt=""
+        aria-hidden
+        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
+      />
+      <div className="absolute inset-0 bg-[radial-gradient(75%_95%_at_50%_100%,rgba(201,137,43,.2),transparent_65%)]" />
+      <div className="absolute inset-x-[7%] bottom-[13%] top-[3%] flex items-center justify-center">
+        <img
+          key={current.src}
+          src={current.src}
+          alt={`${title} — ${current.caption}`}
+          draggable={false}
+          className="max-h-full max-w-full rounded-[8px] border border-white/15 object-contain shadow-[0_18px_32px_-12px_rgba(0,0,0,.85)]"
+        />
+      </div>
+
+      {hasMany ? (
+        <>
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Previous screenshot"
+            className="absolute left-[2%] top-[43%] z-10 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/55 text-white shadow-lg backdrop-blur transition hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d99a2b]"
+          >
+            <ChevronLeft size={16} strokeWidth={2.6} aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Next screenshot"
+            className="absolute right-[2%] top-[43%] z-10 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/55 text-white shadow-lg backdrop-blur transition hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d99a2b]"
+          >
+            <ChevronRight size={16} strokeWidth={2.6} aria-hidden />
+          </button>
+        </>
+      ) : null}
+
+      <div className="absolute inset-x-0 bottom-[3%] z-10 flex items-center justify-center gap-1.5">
+        <span className="rounded-full border border-white/15 bg-black/65 px-2 py-1 text-[8.5px] font-bold leading-none text-white/90 backdrop-blur">
+          {current.caption}
+        </span>
+        {hasMany ? (
+          <div className="flex items-center gap-1">
+            {shots.map((shot, shotIndex) => (
+              <button
+                key={shot.src}
+                type="button"
+                onClick={() => onSelect(shotIndex)}
+                aria-label={`Show screenshot ${shotIndex + 1}: ${shot.caption}`}
+                aria-current={shotIndex === index ? "true" : undefined}
+                className={
+                  shotIndex === index
+                    ? "h-1.5 w-4 rounded-full bg-[#e0a43c] transition-all"
+                    : "h-1.5 w-1.5 rounded-full bg-white/40 transition-all hover:bg-white/70"
+                }
+              />
+            ))}
+          </div>
+        ) : null}
+        <span className="rounded-full border border-white/15 bg-black/65 px-2 py-1 text-[8.5px] font-extrabold leading-none text-white/75 backdrop-blur">
+          {index + 1}/{shots.length}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectPreview({ project }: { project: Project }) {
+  const [shotIndex, setShotIndex] = useState(0);
+  const shots = project.screenshots ?? [];
+  const safeIndex = shots.length > 0 ? Math.min(shotIndex, shots.length - 1) : 0;
   let body: ReactNode = null;
 
-  switch (project.preview) {
+  if (shots.length > 0) {
+    body = (
+      <ScreenshotGallery
+        shots={shots}
+        index={safeIndex}
+        onSelect={setShotIndex}
+        title={project.title}
+      />
+    );
+  } else switch (project.preview) {
     case "chat":
       body = <ChatPreview />;
       break;
@@ -948,21 +1050,25 @@ export function ProjectPreview({ project }: { project: Project }) {
         <span className="h-2 w-2 rounded-full bg-[#e8c687]" />
         <span className="h-2 w-2 rounded-full bg-[#95c9a2]" />
         <span className="ml-2 truncate text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#93a1a8]">
-          {project.title} · Screen 01
+          {project.title} · Screen {String(safeIndex + 1).padStart(2, "0")}
         </span>
         <span className="ml-auto hidden rounded-[3px] border border-[#d7e1e5] bg-white px-1.5 py-0.5 text-[7.5px] font-bold text-[#a2aeb4] sm:block">
           PREVIEW
         </span>
       </div>
-      <div
-        className="relative aspect-[16/10] overflow-hidden"
-        role="img"
-        aria-label={`Interface preview of ${project.title}`}
-      >
-        <div aria-hidden className="absolute inset-0">
-          {body}
+      {shots.length > 0 ? (
+        <div className="relative aspect-[16/10] overflow-hidden">{body}</div>
+      ) : (
+        <div
+          className="relative aspect-[16/10] overflow-hidden"
+          role="img"
+          aria-label={`Interface preview of ${project.title}`}
+        >
+          <div aria-hidden className="absolute inset-0">
+            {body}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
