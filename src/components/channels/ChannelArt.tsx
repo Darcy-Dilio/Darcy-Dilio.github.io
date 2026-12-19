@@ -98,6 +98,26 @@ const PARTY_SLOTS = [
   { left: "59%", bottom: "3%", width: "35%", z: 2 },
 ];
 
+// Two-character lineup for the "party" art, side by side on one row.
+const DUO_SLOTS = [
+  { left: "4%", bottom: "0%", width: "50%", z: 1 },
+  { left: "44%", bottom: "0%", width: "50%", z: 2 },
+];
+
+// Honeycomb board for the "hexes" art, drawn in a 168 x 124 box.
+const HEX_CELLS = [
+  "42.79,2 63.58,14 63.58,38 42.79,50 22,38 22,14",
+  "84.36,2 105.15,14 105.15,38 84.36,50 63.57,38 63.57,14",
+  "125.93,2 146.72,14 146.72,38 125.93,50 105.14,38 105.14,14",
+  "22,38 42.79,50 42.79,74 22,86 1.21,74 1.21,50",
+  "63.57,38 84.36,50 84.36,74 63.57,86 42.78,74 42.78,50",
+  "105.14,38 125.93,50 125.93,74 105.14,86 84.35,74 84.35,50",
+  "146.71,38 167.5,50 167.5,74 146.71,86 125.92,74 125.92,50",
+  "42.79,74 63.58,86 63.58,110 42.79,122 22,110 22,86",
+  "84.36,74 105.15,86 105.15,110 84.36,122 63.57,110 63.57,86",
+  "125.93,74 146.72,86 146.72,110 125.93,122 105.14,110 105.14,86",
+];
+
 function MinesBoard() {
   return (
     <div className="w-full rotate-[2deg] rounded-[1.6cqw] border border-[#8fb6c0] bg-[#d9ecf1] p-[1.4cqw] shadow-[0_7px_16px_-4px_rgba(24,72,86,.35)]">
@@ -379,9 +399,79 @@ export function ChannelArt({
             </p>
           </div>
           {(art.sprites ?? []).map((src, index) => {
-            const slot = PARTY_SLOTS[index % PARTY_SLOTS.length];
+            const slots =
+              (art.sprites?.length ?? 0) <= 2 ? DUO_SLOTS : PARTY_SLOTS;
+            const slot = slots[index % slots.length];
             return (
               // A plain <img> keeps the GIF animating.
+              <img
+                key={src}
+                src={src}
+                alt=""
+                draggable={false}
+                decoding="async"
+                className="pointer-events-none absolute select-none object-contain"
+                style={{
+                  left: slot.left,
+                  bottom: slot.bottom,
+                  width: slot.width,
+                  zIndex: slot.z,
+                  filter: "drop-shadow(0 4px 5px rgba(0,0,0,.45))",
+                }}
+              />
+            );
+          })}
+        </>
+      ) : null}
+
+      {!compact && art.style === "hexes" ? (
+        <>
+          <div className="art-pattern pattern-dots opacity-20" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(70% 90% at 50% 62%, rgba(232,190,92,.2), transparent 70%)",
+            }}
+          />
+          <div className="absolute left-[18%] top-[20%] w-[64%]">
+            <div className="relative aspect-[168/124] w-full">
+              <svg
+                viewBox="0 0 168 124"
+                className="absolute inset-0 h-full w-full drop-shadow-[0_4px_6px_rgba(0,0,0,.45)]"
+                aria-hidden
+              >
+                {HEX_CELLS.map((points) => (
+                  <polygon
+                    key={points}
+                    points={points}
+                    fill="#768caa"
+                    stroke="#2e3d52"
+                    strokeWidth={2.4}
+                    strokeLinejoin="round"
+                  />
+                ))}
+              </svg>
+            </div>
+          </div>
+
+          <div className="absolute inset-x-0 top-[4%] z-10 flex justify-center text-center leading-none">
+            <p
+              className="font-extrabold tracking-[-0.02em]"
+              style={{
+                color: "#f2c96b",
+                fontSize: "clamp(13px, 7.2cqw, 32px)",
+                textShadow:
+                  "0 2px 0 rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.5)",
+              }}
+            >
+              {art.title}
+            </p>
+          </div>
+
+          {(art.sprites ?? []).map((src, index) => {
+            const slot = DUO_SLOTS[index % DUO_SLOTS.length];
+            return (
               <img
                 key={src}
                 src={src}

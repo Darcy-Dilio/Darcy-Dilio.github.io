@@ -1,4 +1,4 @@
-import { Bomb, GraduationCap, Swords } from "lucide-react";
+import { Bomb, GraduationCap, Hexagon, Swords } from "lucide-react";
 
 import type { Project } from "@/types/portfolio";
 
@@ -36,6 +36,28 @@ export const projects: Project[] = [
     github: "https://github.com/Darcy-Dilio/Hackathon2026",
     accent: "#4a63d8",
     preview: "chat",
+    screenshots: [
+      {
+        src: "/projects/Darcy-mii-tutor.gif",
+        caption: "Key art",
+      },
+      {
+        src: "/projects/tutormatch-home.webp",
+        caption: "Home · available slots",
+      },
+      {
+        src: "/projects/tutormatch-find.webp",
+        caption: "Find a Tutor · browse tutors",
+      },
+      {
+        src: "/projects/tutormatch-chat.webp",
+        caption: "Recommender chat · AI picks",
+      },
+      {
+        src: "/projects/tutormatch-signup.webp",
+        caption: "Create account · student or tutor",
+      },
+    ],
     channel: {
       style: "chat",
       bg: "linear-gradient(155deg,#f3f5ff 0%,#e5e9ff 52%,#d3ddff 100%)",
@@ -144,6 +166,61 @@ export const projects: Project[] = [
         "/projects/Alex_kotlin.gif",
         "/projects/Sean_kotlin.gif",
         "/projects/Islam_kotlin.gif",
+      ],
+    },
+  },
+  {
+    id: "hex-and-hoards",
+    title: "Hex & Hoards",
+    category: "Game · Godot",
+    tagline:
+      "A turn-based hex strategy game where stacked tokens and pattern cards decide each fight.",
+    description: [
+      "Hex & Hoards is a turn-based strategy game built in Godot 4.7 with Dylan Massouras. Both sides share one hex board, one token bag and one deck, and take turns placing tokens to build patterns.",
+      "Only the top token on each hex counts. Match the colours and shapes on a scoring card to deal damage before the CPU uses the same board against you. Each creature token also has an ability, from moving neighbours to swapping tokens across the board.",
+    ],
+    year: "2026",
+    role: "Team developer",
+    tech: ["Godot 4.7", "GDScript"],
+    features: [
+      "A shared hex board where up to three tokens stack on each tile and only the top token counts.",
+      "Creature tokens with abilities: move close, move far, swap, extra token and activate adjacent.",
+      "Pattern cards that score matching colours and shapes, including rotations and reflections.",
+      "A CPU opponent plus turn management, creature portraits, dialogue and combat.",
+    ],
+    github: "https://github.com/DylanMassouras/Hex-and-Hoards",
+    accent: "#c99a3a",
+    preview: "game",
+    screenshots: [
+      {
+        src: "/projects/hex-and-hoards-title.webp",
+        caption: "Title screen · Hex & Hoards",
+      },
+      {
+        src: "/projects/hex-and-hoards-how-to-play.webp",
+        caption: "How to play · rules and token abilities",
+      },
+      {
+        src: "/projects/hex-and-hoards-gameplay.webp",
+        caption: "Gameplay · tokens on the hex board",
+      },
+      {
+        src: "/projects/hex-and-hoards-match.webp",
+        caption: "Mid-match · CPU reply and damaged rival",
+      },
+    ],
+    channel: {
+      style: "hexes",
+      bg: "linear-gradient(160deg,#254a2c 0%,#183320 52%,#0c1b11 100%)",
+      accent: "#e0b24a",
+      ink: "light",
+      icon: Hexagon,
+      title: "Hex & Hoards",
+      caption: "",
+      pattern: "none",
+      sprites: [
+        "/projects/dylan-hex&hoard.gif",
+        "/projects/darcy-hex-and-hoards.gif",
       ],
     },
   },

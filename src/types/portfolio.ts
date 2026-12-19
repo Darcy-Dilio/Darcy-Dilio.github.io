@@ -11,7 +11,8 @@ export type ArtStyle =
   | "diamonds"
   | "cork"
   | "metal"
-  | "party";
+  | "party"
+  | "hexes";
 
 export type ArtPattern = "none" | "stars" | "grid" | "dots" | "rays" | "pinstripe";
 
@@ -40,7 +41,10 @@ export interface ChannelArtConfig {
    * transparent or animated GIF can sit over the channel background.
    */
   imageLayer?: "replace" | "overlay";
-  /** Animated character sprites for the "party" style, in left-to-right order. */
+  /**
+   * Image sprites: animated characters for the "party" style (left to right)
+   * or token icons for the "hexes" style (otter, dragon, hippo, fish, frog).
+   */
   sprites?: string[];
   /** Supporting icons for collage-style channel art. */
   media?: LucideIcon[];
